@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HealthSignal AI</title>
+    <link rel="stylesheet" href="app.css" />
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>HealthSignal AI</h1>
+        <p class="subtitle">Enter your daily health stats and get a wellness insights.</p>
+
+        <!-- INPUT FORM -->
+        <div class="card">
+            <form class="healthForm">
+
+                <label>Sleep Hours (0 - 12)</label>
+                <input type="number" id="sleepHours" min="0" max="12" required />
+
+                <label>Stress Level (1 - 10)</label>
+                <input type="number" id="stressLevel" min="1" max="10" required />
+
+                <label>Steps Walked Today</label>
+                <input type="number" id="steps" min="0" required />
+
+                <label>Hydration (Litres)</label>
+                <input type="number" id="hydration" step="0.1" min="0" required />
+
+                <label>Resting Heart Rate (BPM)</label>
+                <input type="number" id="heartRate" min="40" max="200" required />
+
+                <label>Mood</label>
+                <select id="mood" required>
+                    <option value="">Select...</option>
+                    <option value="happy">😊 Happy</option>
+                    <option value="tired">😪 Tired</option>
+                    <option value="stressed">😣 Stressed</option>
+                    <option value="neutral">😐 Neutral</option>
+                </select>
+
+                <button type="submit" id="submitBtn">Generate Insight</button>
+            </form>
+        </div>
+
+        <!-- RESULT SECTION -->
+        <div class="card" id="resultCard" style="display: none;">
+            <h2>Insight</h2>
+            <p id="resultText">Processing...</p>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
